@@ -4527,8 +4527,8 @@ void main(){
   // matt lakk: az ablak elmosott tükörképe
   vec3 V=normalize(cameraPosition-vP), Nr=normalize(N+vec3((r1-.5)*.012,0.,(r3-.5)*.012));
   vec3 R=reflect(-V,Nr); float dn=dot(R,uAN), sp=0.;
-  if(dn<-.001){ float tt=dot(uAK-vP,uAN)/dn; vec3 q=vP+R*tt-uAK; float bl=.05+.17*tt;
-    sp=lep(bl,uAF.x-abs(dot(q,uAT)))*lep(bl*1.5,uAF.y-abs(q.y))*(1.-vanSarok(vP.xz,(vP+R*tt).xz)); }
+  if(dn<-.001){ float tt=dot(uAK-vP,uAN)/dn; vec3 q=vP+R*tt-uAK; float bl=.05+.17*max(tt,0.);
+    if(tt>0.) sp=lep(bl,uAF.x-abs(dot(q,uAT)))*lep(bl*1.5,uAF.y-abs(q.y))*(1.-vanSarok(vP.xz,(vP+R*tt).xz)); }
   float F=.028+.38*pow(1.-max(dot(N,V),0.),4.5); float luk=dot(a,vec3(.3,.6,.1));
   vec3 spec=(vec3(1.02,.97,.86)*sp*.62+uFalAtlag*.8)*F*(.75+.8*luk)*(1.-vonal)*mix(.5,1.,ar.y)*step(.5,vFel);
   vec3 lit=a*E*.3183+spec;
